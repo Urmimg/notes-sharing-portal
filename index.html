@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Sharing Portal</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 transition-all duration-300">
+
+    <div class="container mx-auto p-6">
+
+        <!-- Dark Mode Button -->
+        <button id="darkModeBtn"
+            class="bg-black text-white px-4 py-2 rounded mb-6">
+            🌙 Dark Mode
+        </button>
+
+        <!-- Heading -->
+        <h1 class="text-4xl font-bold text-center mb-6">
+            📚 Notes Sharing Portal
+        </h1>
+        <p id="noteCount" class="text-center text-lg font-semibold mb-4">
+            📚Total Notes: 6
+        </p>
+
+        <!-- Search Box -->
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Search Notes..."
+            class="w-full p-3 border rounded-lg mb-6 text-black">
+
+        <!-- No Result Message -->
+        <p id="noResult"
+           class="hidden text-center text-red-500 text-lg mb-4">
+            No notes found.
+        </p>
+
+        <!-- Notes Grid -->
+        <div class="grid md:grid-cols-3 gap-4">
+
+            <!-- Java -->
+            <div class="note-card bg-white p-5 rounded-lg shadow hover:shadow-xl transition duration-300">
+                <h2 class="text-xl font-bold">
+                    Java Unit 1
+                </h2>
+
+                <p class="text-gray-600 dark-text">
+                    Semester 4
+                </p>
+
+                <!-- View Button -->
+                <a href="notes/Java_Unit1.pdf"
+                 target="_blank"
+                 class="bg-green-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                 View Notes
+                </a>
+
+                <a href="notes/Java_Unit1.pdf"
+                   download
+                   class="bg-yellow-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    Download
+                </a>
+            </div>
+
+            <!-- Python -->
+            <div class="note-card bg-white p-5 rounded-lg shadow hover:shadow-xl transition duration-300">
+                <h2 class="text-xl font-bold">
+                    Python Basics
+                </h2>
+
+                <p class="text-gray-600 dark-text">
+                    Semester 4
+                </p>
+                <!-- View Button -->
+                <a href="notes/Python_Basics.pdf"
+                    target="_blank"
+                    class="bg-green-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    View Notes
+                </a>
+
+                <a href="notes/Python_Basics.pdf"
+                   download
+                   class="bg-yellow-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    Download
+                </a>
+            </div>
+
+            <!-- DBMS -->
+            <div class="note-card bg-white p-5 rounded-lg shadow hover:shadow-xl transition duration-300">
+                <h2 class="text-xl font-bold">
+                    DBMS Notes
+                </h2>
+
+                <p class="text-gray-600 dark-text">
+                    Semester 5
+                </p>
+                <!-- View Button -->
+                <a href="notes/DBMS_Notes.pdf"
+                    target="_blank"
+                    class="bg-green-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    View Notes
+                </a>
+
+                <a href="notes/DBMS_Notes.pdf"
+                   download
+                   class="bg-yellow-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    Download
+                </a>
+            </div>
+
+            <!-- Android -->
+            <div class="note-card bg-white p-5 rounded-lg shadow hover:shadow-xl transition duration-300">
+                <h2 class="text-xl font-bold">
+                    Introduction to Android
+                </h2>
+
+                <p class="text-gray-600 dark-text">
+                    Semester 3
+                </p>
+                <!-- View Button -->
+                <a href="notes/Introduction_to_Android.pdf"
+                    target="_blank"
+                    class="bg-green-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    View Notes
+                </a>
+
+                <a href="notes/Introduction_to_Android.pdf"
+                   download
+                   class="bg-yellow-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    Download
+                </a>
+            </div>
+            <!-- CSDF-->
+            <div class="note-card bg-white p-5 rounded-lg shadow hover:shadow-xl transition duration-300">
+                <h2 class="text-xl font-bold">
+                    CSDF
+                </h2>
+
+                <p class="text-gray-600 dark-text">
+                    Semester 4
+                </p>
+                <!-- View Button -->
+                <a href="notes/CSDF.pdf"
+                    target="_blank"
+                    class="bg-green-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    View Notes
+                </a>
+
+                <a href="notes/CSDF.pdf"
+                   download
+                   class="bg-yellow-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    Download
+                </a>
+            </div>
+
+            <!-- Excel -->
+            <div class="note-card bg-white p-5 rounded-lg shadow hover:shadow-xl transition duration-300">
+                <h2 class="text-xl font-bold">
+                    Excel Formula Sheet
+                </h2>
+
+                <p class="text-gray-600 dark-text">
+                    Semester 5
+                </p>
+                <!-- View Button -->
+                <a href="notes/Excel_Formulas.pdf"
+                    target="_blank"
+                    class="bg-green-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    View Notes
+                </a>
+
+                <a href="notes/Excel_Formulas.pdf"
+                   download
+                   class="bg-yellow-500 text-white px-4 py-2 rounded mt-3 inline-block">
+                    Download
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    
+    <!-- Search Function + Note Counter -->
+<script>
+    const search = document.getElementById("searchBox");
+    const noResult = document.getElementById("noResult");
+    const noteCount = document.getElementById("noteCount");
+     
+    search.addEventListener("keyup", function () {
+        const value = search.value.toLowerCase();
+        const cards = document.querySelectorAll(".note-card");
+        
+        let found = 0;
+        
+        cards.forEach(function(card) {
+            
+            const text = card.innerText.toLowerCase();
+            
+            if (text.includes(value)) {
+                card.style.display = "block";
+                found++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        noteCount.innerHTML = `📚 Total Notes: ${found}`;
+
+        if (found > 0) {
+            noResult.classList.add("hidden");
+        } else {
+            noResult.classList.remove("hidden");
+        }
+
+    });
+</script>
+
+    <!-- Dark Mode -->
+    <script>
+        const darkBtn = document.getElementById("darkModeBtn");
+
+        darkBtn.addEventListener("click", function() {
+
+            document.body.classList.toggle("bg-gray-100");
+            document.body.classList.toggle("bg-gray-900");
+            document.body.classList.toggle("text-white");
+
+            document.querySelectorAll(".note-card").forEach(card => {
+                card.classList.toggle("bg-white");
+                card.classList.toggle("bg-gray-800");
+            });
+
+            document.querySelectorAll(".dark-text").forEach(text => {
+                text.classList.toggle("text-gray-600");
+                text.classList.toggle("text-gray-300");
+            });
+
+        });
+    </script>
+    <footer class="text-center mt-10 text-gray-500">
+        © 2026 Notes Sharing Portal | Created by Urmila Magade
+    </footer>
+
+</body>
+</html>
+```
